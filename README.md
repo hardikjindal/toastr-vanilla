@@ -44,12 +44,14 @@ Swap the script and stylesheet, then check these differences:
 | Easing | `swing`, `linear` or any CSS easing. jQuery Easing plugin names fall back to `swing` |
 | Show and hide methods | `fadeIn`, `fadeOut`, `slideDown`, `slideUp`, `show`, `hide`. Any other name fades |
 | `remove(toast)` | Removes a visible toast. In toastr it had no effect |
+| `remove()` before a toast closes | `onHidden` and the `hidden` event do not run. In toastr they still ran |
+| `preventDuplicates` after `remove()` | The same message can show again. In toastr it stayed blocked |
 | `clear(toast)` when the toast has focus | Leaves all toasts alone. In toastr it cleared the others |
 | Keyboard focus | A toast closes after focus leaves it. In toastr it stayed open |
 | Hovering while a toast times out | The toast comes back. In toastr it vanished |
 | Progress bar with `rtl: true` | Shrinks towards the right edge. In toastr it always shrank towards the left |
 | Scripts inside HTML messages | `<script>` tags do not run |
-| Accessibility | Toasts have a `status` or `alert` role, the close button is labelled "Close", and animation is skipped when the user prefers reduced motion |
+| Accessibility | Toasts have a `status` or `alert` role, the close button is labelled "Close", and show and hide animations are skipped when the user prefers reduced motion. The progress bar still moves |
 
 ## Questions
 
