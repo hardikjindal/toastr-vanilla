@@ -377,6 +377,14 @@ test('accepts jQuery-style wrapped elements', async ({ page }) => {
     await expect(toasts(page)).toHaveCount(0);
 });
 
+test('shows every element of a jQuery-style message', async ({ page }) => {
+    await page.evaluate(() => {
+        const [one, two] = ['one', 'two'].map(text => Object.assign(document.createElement('p'), { textContent: text }));
+        toastr.info({ jquery: '3.7.1', 0: one, 1: two, length: 2 });
+    });
+    await expect(page.locator('.toast-message > p')).toHaveText(['one', 'two']);
+});
+
 test('can be imported without a DOM', () => {
     expect(typeof require('../toastr.js').success).toBe('function');
 });
