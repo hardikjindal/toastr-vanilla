@@ -284,8 +284,9 @@
     }
 
     function fill(element, content, escape) {
-        content = unwrap(content);
-        if (content instanceof Node) {
+        if (content && content.jquery) {
+            element.append(...Array.from(content));
+        } else if (content instanceof Node) {
             element.append(content);
         } else if (escape) {
             element.textContent = content;
