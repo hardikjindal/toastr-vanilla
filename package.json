@@ -1,6 +1,6 @@
 {
   "name": "toastr-vanilla",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "toastr without jQuery: same methods, options and CSS classes",
   "license": "MIT",
   "main": "toastr.js",

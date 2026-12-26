@@ -4,7 +4,7 @@
 
 **[Try the demo](https://hardikjindal.github.io/toastr-vanilla/demo/)**
 
-> New project, version 0.2.0. Not affiliated with the original toastr project.
+> New project, version 0.2.1. Not affiliated with the original toastr project.
 
 ## Why
 
@@ -20,7 +20,7 @@ Install from npm:
 npm install toastr-vanilla
 ```
 
-Or copy `toastr.js` and `toastr.css` into your project, or install from GitHub with `npm install github:hardikjindal/toastr-vanilla#v0.2.0`.
+Or copy `toastr.js` and `toastr.css` into your project, or install from GitHub with `npm install github:hardikjindal/toastr-vanilla#v0.2.1`.
 
 ```html
 <link rel="stylesheet" href="toastr.css">
