@@ -120,8 +120,10 @@
 
         const progressElement = options.progressBar && addPart(options.progressClass);
         if (options.closeButton) { addCloseButton(); }
-        if (title) { fill(addPart(options.titleClass), title, options.escapeHtml); }
-        if (message) { fill(addPart(options.messageClass), message, options.escapeHtml); }
+        const texts = [];
+        if (title) { texts.push(fill(addPart(options.titleClass), title, options.escapeHtml)); }
+        if (message) { texts.push(fill(addPart(options.messageClass), message, options.escapeHtml)); }
+        if (!urgent) { announceLater(toast, texts); }
 
         if (options.newestOnTop) {
             container.prepend(toast);
@@ -286,6 +288,16 @@
         }
     }
 
+    // Screen readers announce an alert when it is inserted, but a status only when its content changes later.
+    // So insert the toast with its text hidden from them, then reveal it.
+    function announceLater(toast, texts) {
+        toast.setAttribute('aria-atomic', 'false'); // read only the text, not the close button
+        texts.forEach(function (text) { text.setAttribute('aria-hidden', 'true'); });
+        setTimeout(function () {
+            texts.forEach(function (text) { text.removeAttribute('aria-hidden'); });
+        }, 100);
+    }
+
     function publish(response) {
         if (listener) { listener(response); }
     }
@@ -300,6 +312,7 @@
         } else {
             element.innerHTML = content;
         }
+        return element;
     }
 
     function hasFocus(element) {
