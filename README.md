@@ -31,6 +31,8 @@ npm install github:hardikjindal/toastr-vanilla#v0.1.0
 
 With a bundler, `import toastr from 'toastr-vanilla'` and `import 'toastr-vanilla/toastr.css'`. TypeScript types are included: `ToastrOptions` from `@types/toastr` is `toastr.Options` here.
 
+The default colours match toastr, but white text on them is hard to read. For colours that meet WCAG AA contrast, load `toastr-contrast.css` after `toastr.css`.
+
 ## Moving from toastr 2.x
 
 Swap the script and stylesheet, then check these differences:
