@@ -49,8 +49,8 @@ Swap the script and stylesheet, then check these differences:
 | `remove()` before a toast closes | `onHidden` and the `hidden` event do not run. In toastr they still ran |
 | `preventDuplicates` after `remove()` | The same message can show again. In toastr it stayed blocked |
 | `clear(toast)` when the toast has focus | Leaves all toasts alone. In toastr it cleared the others |
-| Keyboard focus | A toast closes after focus leaves it. In toastr it stayed open |
-| Hovering while a toast times out | The toast comes back. In toastr it vanished |
+| Keyboard focus | A toast closes after focus leaves it, unless the pointer still holds it open. In toastr it stayed open |
+| Hovering or focusing a toast while it fades out after `timeOut` | The toast comes back. In toastr it vanished |
 | Progress bar with `rtl: true` | Shrinks towards the right edge. In toastr it always shrank towards the left |
 | Scripts inside HTML messages | `<script>` tags do not run |
 | Accessibility | Toasts have a `status` or `alert` role, the close button is labelled "Close", and show and hide animations are skipped when the user prefers reduced motion. The progress bar still moves |

@@ -108,7 +108,7 @@
         };
         let hideTimer;
         let hiding = null;
-        let timedOut = false; // hidden by the timer, so hovering may still rescue it
+        let timedOut = false; // hidden by the timer, so hovering or focus may still rescue it
         let progress = null;
 
         addClasses(toast, options.toastClass);
@@ -144,10 +144,7 @@
         if (options.closeOnHover) {
             toast.addEventListener('mouseenter', function () {
                 stopTimers();
-                if (hiding && timedOut) {
-                    hiding.cancel();
-                    hiding = null;
-                }
+                rescue();
             });
             toast.addEventListener('mouseleave', function () {
                 if (options.timeOut > 0 || options.extendedTimeOut > 0) {
@@ -156,10 +153,12 @@
             });
         }
 
+        toast.addEventListener('focusin', rescue);
         // Focus inside keeps a toast open, so start its timer again when focus leaves.
         toast.addEventListener('focusout', function (event) {
             const canTimeOut = options.timeOut > 0 || options.extendedTimeOut > 0;
-            if (canTimeOut && !hiding && !toast.contains(event.relatedTarget) && !toast.matches(':hover')) {
+            const held = options.closeOnHover && toast.matches(':hover'); // mouseleave starts the timer instead
+            if (canTimeOut && !hiding && !toast.contains(event.relatedTarget) && !held) {
                 startTimer(options.extendedTimeOut, true);
             }
         });
@@ -215,6 +214,14 @@
         function stopTimers() {
             clearTimeout(hideTimer);
             if (progress) { progress.pause(); }
+        }
+
+        // Bring back a toast that is fading out because its time ran out.
+        function rescue() {
+            if (hiding && timedOut) {
+                hiding.cancel();
+                hiding = null;
+            }
         }
 
         // byUser: closed by a click, so use the close* animation and ignore focus.

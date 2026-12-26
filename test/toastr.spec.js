@@ -178,6 +178,53 @@ test('focus inside a toast keeps it open until focus leaves', async ({ page }) =
     await expect(toasts(page)).toHaveCount(0);
 });
 
+test('losing focus under the pointer closes the toast only when closeOnHover is off', async ({ page }) => {
+    for (const [closeOnHover, left] of [[false, 0], [true, 1]]) {
+        await page.evaluate(value => {
+            toastr.info('m', '', { closeButton: true, closeOnHover: value, timeOut: 100, extendedTimeOut: 100 });
+            document.querySelector('.toast button').focus();
+        }, closeOnHover);
+        await toasts(page).hover();
+        await page.clock.runFor(400);
+        await expect(toasts(page)).toHaveCount(1);
+        await page.evaluate(() => document.activeElement.blur());
+        await page.clock.runFor(200);
+        await expect(toasts(page)).toHaveCount(left);
+        await page.mouse.move(0, 400);
+        await page.clock.runFor(200);
+        await expect(toasts(page)).toHaveCount(0);
+    }
+});
+
+test('focus rescues a toast that is timing out, but not one that was dismissed', async ({ page }) => {
+    const show = closeOnHover => page.evaluate(value => {
+        toastr.info('m', '', {
+            closeButton: true, closeOnHover: value, timeOut: 50, extendedTimeOut: 100, hideDuration: 700
+        });
+    }, closeOnHover);
+    const focus = () => page.evaluate(() => document.querySelector('.toast button').focus());
+
+    for (const closeOnHover of [true, false]) {
+        await show(closeOnHover);
+        await page.clock.runFor(250); // timed out and fading
+        await focus();
+        await page.clock.runFor(800);
+        await expect(toasts(page)).toHaveCount(1);
+        await expect(toasts(page)).toHaveCSS('opacity', '0.8'); // the resting value in toastr.css
+        await page.evaluate(() => document.activeElement.blur());
+        await page.clock.runFor(900);
+        await expect(toasts(page)).toHaveCount(0);
+    }
+
+    for (const dismiss of [() => document.querySelector('.toast').click(), () => toastr.clear()]) {
+        await show(true);
+        await page.evaluate(dismiss);
+        await focus();
+        await page.clock.runFor(800);
+        await expect(toasts(page)).toHaveCount(0);
+    }
+});
+
 test('losing focus does not close a sticky toast', async ({ page }) => {
     await page.evaluate(() => {
         toastr.info('m', '', { closeButton: true, timeOut: 0, extendedTimeOut: 0 });
