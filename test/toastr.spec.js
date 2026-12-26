@@ -330,6 +330,12 @@ test('stays visible next to Bootstrap 5 styles', async ({ page }) => {
     await expect(toasts(page)).toBeVisible();
 });
 
+test('keeps the layout set by custom styles', async ({ page }) => {
+    await page.addStyleTag({ content: '#toast-container > .toast { display: flex; }' });
+    await page.evaluate(() => { toastr.info('m'); });
+    await expect(toasts(page)).toHaveCSS('display', 'flex');
+});
+
 test('bad options never throw, because a toast must not break the page', async ({ page }) => {
     const shown = await page.evaluate(() => {
         toastr.info('m', '', { target: '#missing', timeOut: 10, progressBar: true });

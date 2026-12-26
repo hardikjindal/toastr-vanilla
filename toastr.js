@@ -111,7 +111,6 @@
         let timedOut = false; // hidden by the timer, so hovering may still rescue it
         let progress = null;
 
-        toast.style.display = 'block'; // Bootstrap 5 hides .toast elements by default
         addClasses(toast, options.toastClass);
         addClasses(toast, (override && override.iconClass) || map.iconClass || options.iconClass);
         if (options.rtl) { toast.classList.add('rtl'); }
@@ -129,6 +128,8 @@
         } else {
             container.append(toast);
         }
+        // Bootstrap 5 hides .toast elements by default
+        if (getComputedStyle(toast).display === 'none') { toast.style.display = 'block'; }
 
         hiders.set(toast, function (clearOptions) {
             stopTimers();
