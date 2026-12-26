@@ -23,6 +23,14 @@ Set `TEST_BROWSER` to `msedge`, `firefox` or `webkit` to test another browser. I
 
 Only submit code you have the right to share. It is released under the MIT license.
 
+## Releasing
+
+For maintainers. Release after any change that users can see, so the README matches what they install.
+
+1. Run `npm version <version> --no-git-tag-version`. Change the version in `toastr.js` and twice in `README.md`. A test checks that they match.
+2. Merge to `main` and wait for CI to pass.
+3. Create a GitHub release with the tag `v<version>` and list the changes.
+
 ## Security
 
 See [SECURITY.md](SECURITY.md).

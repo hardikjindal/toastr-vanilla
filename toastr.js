@@ -41,7 +41,7 @@
         success: (message, title, options) => notify('success', message, title, options),
         warning: (message, title, options) => notify('warning', message, title, options),
         options: {},
-        version: '0.1.0'
+        version: '0.2.0'
     };
 
     return toastr;

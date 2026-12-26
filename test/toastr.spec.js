@@ -417,6 +417,14 @@ test('shows every element of a jQuery-style message', async ({ page }) => {
     await expect(page.locator('.toast-message > p')).toHaveText(['one', 'two']);
 });
 
+test('every file states the same version', () => {
+    const { version } = require('../package.json');
+    const readme = require('fs').readFileSync(file('README.md'), 'utf8');
+    expect(require('../toastr.js').version).toBe(version);
+    expect(readme).toContain(`version ${version}.`);
+    expect(readme).toContain(`toastr-vanilla#v${version}`);
+});
+
 test('can be imported without a DOM', () => {
     expect(typeof require('../toastr.js').success).toBe('function');
 });
