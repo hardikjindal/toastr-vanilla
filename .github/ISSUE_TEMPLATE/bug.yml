@@ -30,6 +30,6 @@ body:
     id: versions
     attributes:
       label: Version and browser
-      placeholder: toastr-vanilla 0.2.0, Chrome 158 on Windows
+      placeholder: toastr-vanilla 0.2.1, Chrome 158 on Windows
     validations:
       required: true
