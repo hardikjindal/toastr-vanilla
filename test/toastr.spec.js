@@ -347,6 +347,19 @@ test('bad options never throw, because a toast must not break the page', async (
     expect(shown).toEqual([1, 'after']);
 });
 
+test('works without browser animation support, as in jsdom', async ({ page }) => {
+    await page.evaluate(() => {
+        delete Element.prototype.animate;
+        delete window.matchMedia;
+        delete window.CSS;
+        toastr.info('m', '', { progressBar: true, timeOut: 60, onShown: () => log.push('shown'), onHidden: () => log.push('onHidden') });
+    });
+    await expect(toasts(page)).toHaveText('m');
+    await page.clock.runFor(150);
+    await expect(toasts(page)).toHaveCount(0);
+    expect(await logged(page)).toEqual(['shown', 'onHidden']);
+});
+
 test('accepts jQuery-style wrapped elements', async ({ page }) => {
     await page.evaluate(() => {
         const wrap = element => ({ jquery: '3.7.1', 0: element, length: 1 });
