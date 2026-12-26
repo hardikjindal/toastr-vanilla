@@ -48,6 +48,44 @@ Swap the script and stylesheet, then check these differences:
 | Scripts inside HTML messages | `<script>` tags do not run |
 | Accessibility | Toasts have a `status` or `alert` role, the close button is labelled "Close", and animation is skipped when the user prefers reduced motion |
 
+## Common edits
+
+`toastr.success()` and the other methods return the toast's DOM element, not a jQuery object (or `undefined` when `preventDuplicates` suppresses a duplicate). Common jQuery edits translate like this:
+
+Before (jQuery):
+
+```js
+const $toast = toastr.success('Saved <a href="/item">View</a>');
+$toast.on('click', 'a', function () { /* ... */ });
+$toast.addClass('my-toast');
+```
+
+After (DOM element):
+
+```js
+// escapeHtml: false is needed for the link to be rendered as HTML;
+// by default the message is escaped and shown as plain text.
+const toast = toastr.success('Saved <a href="/item">View</a>', '', { escapeHtml: false });
+toast?.querySelector('a')?.addEventListener('click', () => { /* ... */ });
+toast?.classList.add('my-toast');
+```
+
+The `?.` guards cover the `preventDuplicates` case, where the method returns `undefined` and there is no element to edit:
+
+```js
+toastr.options.preventDuplicates = true;
+const toast = toastr.success('Saved'); // undefined if an identical toast is already showing
+toast?.classList.add('my-toast');
+```
+
+To dismiss a specific toast later, keep the returned element and pass it to `toastr.clear()`:
+
+```js
+const toast = toastr.info('Uploading...', '', { timeOut: 0, extendedTimeOut: 0 });
+// later, when the upload finishes:
+toastr.clear(toast);
+```
+
 ## Questions
 
 **How do I use toastr without jQuery?**
