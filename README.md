@@ -53,7 +53,7 @@ Swap the script and stylesheet, then check these differences:
 | Hovering or focusing a toast while it fades out after `timeOut` | The toast comes back. In toastr it vanished |
 | Progress bar with `rtl: true` | Shrinks towards the right edge. In toastr it always shrank towards the left |
 | Scripts inside HTML messages | `<script>` tags do not run |
-| Accessibility | Toasts have a `status` or `alert` role, the close button is labelled "Close", and show and hide animations are skipped when the user prefers reduced motion. The progress bar still moves |
+| Accessibility | Toasts have a `status` or `alert` role. The text of info and success toasts has `aria-hidden` for the first 100 ms, so that screen readers announce it when it appears. The close button is labelled "Close", and show and hide animations are skipped when the user prefers reduced motion. The progress bar still moves |
 
 ## Questions
 
@@ -71,7 +71,7 @@ It is plain JavaScript, so you can call it from any framework in the browser. Th
 
 ## Browsers
 
-Tested in current Chrome, Edge, Firefox and WebKit, the engine behind Safari. Internet Explorer is not supported. Not yet tested with a screen reader.
+Tested in current Chrome, Edge, Firefox and WebKit, the engine behind Safari. Internet Explorer is not supported. NVDA 2026.3 announces all four toast types in Chrome, checked in its speech log. Other screen readers, and NVDA in other browsers, are not yet tested.
 
 ## Development
 

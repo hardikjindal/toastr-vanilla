@@ -32,6 +32,24 @@ test('four types keep the original classes and are announced', async ({ page }) 
     await expect(page.locator('.toast-message').first()).toHaveText('Message');
 });
 
+test('status toasts reveal their text to screen readers after insertion, alerts at once', async ({ page }) => {
+    const parts = await page.evaluate(() => {
+        toastr.options.closeButton = true;
+        return ['info', 'success', 'warning', 'error'].map(type => toastr[type]('Message', 'Title').getAttribute('aria-atomic'));
+    });
+    expect(parts).toEqual(['false', 'false', null, null]);
+    const status = page.getByRole('status').first();
+    const alert = page.getByRole('alert').first();
+    const all = '- text: Title Message';
+    await expect(alert).toMatchAriaSnapshot(`- alert:\n  - button "Close"\n  ${all}`);
+    await expect(page.locator('.toast [aria-hidden]')).toHaveCount(4);
+    await expect(status.getByRole('button', { name: 'Close' })).toHaveCount(1);
+    await expect(status).toMatchAriaSnapshot('- status:\n  - /children: equal\n  - button "Close"');
+    await page.clock.runFor(100);
+    await expect(page.locator('.toast [aria-hidden]')).toHaveCount(0);
+    await expect(status).toMatchAriaSnapshot(`- status:\n  - button "Close"\n  ${all}`);
+});
+
 test('escapes HTML unless told not to, and accepts DOM nodes', async ({ page }) => {
     const html = await page.evaluate(() => {
         const read = toast => [...toast.children].map(part => part.innerHTML);
