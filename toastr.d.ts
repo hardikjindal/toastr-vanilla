@@ -5,10 +5,13 @@ declare const toastr: toastr.Toastr;
 
 declare namespace toastr {
     type ToastType = 'error' | 'info' | 'success' | 'warning';
-    type Method = 'fadeIn' | 'fadeOut' | 'slideDown' | 'slideUp' | 'show' | 'hide';
+    /** Any other name fades. */
+    type Method = 'fadeIn' | 'fadeOut' | 'slideDown' | 'slideUp' | 'show' | 'hide' | (string & {});
     type Duration = number | 'slow' | 'fast';
-    /** Text, or a DOM node. Strings are escaped unless `escapeHtml` is false. */
-    type Content = string | number | Node;
+    /** A jQuery object from existing code. */
+    interface JQueryObject { jquery: string }
+    /** Text, a DOM node or a jQuery object. Strings are escaped unless `escapeHtml` is false. */
+    type Content = string | number | Node | JQueryObject;
     type Notify = (message?: Content, title?: Content, options?: Options) => HTMLElement | undefined;
 
     interface Toastr {
@@ -18,9 +21,9 @@ declare namespace toastr {
         success: Notify;
         warning: Notify;
         /** Hide one toast, or all toasts, with animation. */
-        clear(toast?: HTMLElement, options?: { force?: boolean }): void;
+        clear(toast?: HTMLElement | JQueryObject | null, options?: { force?: boolean }): void;
         /** Remove one toast, or all toasts, immediately. */
-        remove(toast?: HTMLElement): void;
+        remove(toast?: HTMLElement | JQueryObject | null): void;
         getContainer(options?: Options, create?: boolean): HTMLElement | null;
         subscribe(callback: ((response: Response) => void) | undefined): void;
         options: Options;
@@ -62,10 +65,10 @@ declare namespace toastr {
         messageClass?: string;
         /** Default true. Set to false only for HTML you wrote yourself. */
         escapeHtml?: boolean;
-        target?: string | Element;
+        target?: string | Element | JQueryObject;
         closeButton?: boolean;
         /** Always rendered as HTML. Never put untrusted text here. */
-        closeHtml?: string | HTMLElement;
+        closeHtml?: string | HTMLElement | JQueryObject;
         closeClass?: string;
         newestOnTop?: boolean;
         preventDuplicates?: boolean;

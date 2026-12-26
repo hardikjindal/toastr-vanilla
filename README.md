@@ -29,7 +29,7 @@ npm install github:hardikjindal/toastr-vanilla#v0.1.0
 </script>
 ```
 
-With a bundler, `import toastr from 'toastr-vanilla'` and `import 'toastr-vanilla/toastr.css'`. TypeScript types are included.
+With a bundler, `import toastr from 'toastr-vanilla'` and `import 'toastr-vanilla/toastr.css'`. TypeScript types are included: `ToastrOptions` from `@types/toastr` is `toastr.Options` here.
 
 ## Moving from toastr 2.x
 

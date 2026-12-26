@@ -30,9 +30,10 @@
     "no-jquery"
   ],
   "scripts": {
-    "test": "playwright test"
+    "test": "tsc --noEmit --strict test/types.ts && playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.1"
+    "@playwright/test": "^1.66.1",
+    "typescript": "^7.1.2"
   }
 }
