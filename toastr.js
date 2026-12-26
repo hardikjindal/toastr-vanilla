@@ -132,8 +132,8 @@
 
         hiders.set(toast, function (clearOptions) {
             stopTimers();
-            if (hiding) { hiding.cancel(); }
             timedOut = false;
+            if (hiding) { return; } // already closing
             hiding = animate(toast, 'hide', clearOptions, function () { removeToast(toast); });
         });
 

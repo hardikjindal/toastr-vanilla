@@ -206,6 +206,20 @@ test('clear hides one or all toasts and respects focus unless forced', async ({ 
     await expect(toasts(page)).toHaveCount(0);
 });
 
+test('clear lets a toast that is already closing finish', async ({ page }) => {
+    await page.evaluate(() => {
+        toastr.info('m', '', { timeOut: 50, hideDuration: 300, onHidden: () => log.push('onHidden') });
+    });
+    await page.clock.runFor(150); // timed out and fading
+    await page.evaluate(() => toastr.clear());
+    await toasts(page).hover({ force: true }); // cleared, so hovering no longer rescues it
+    await page.clock.runFor(150);
+    await page.evaluate(() => toastr.clear());
+    await page.clock.runFor(100);
+    await expect(toasts(page)).toHaveCount(0);
+    expect(await logged(page)).toEqual(['onHidden']);
+});
+
 test('remove deletes one or all toasts at once and cancels their callbacks', async ({ page }) => {
     const counts = await page.evaluate(() => {
         const options = { timeOut: 30, onHidden: () => log.push('onHidden') };
