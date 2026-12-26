@@ -4,7 +4,7 @@
 
 **[Try the demo](https://hardikjindal.github.io/toastr-vanilla/demo/)**
 
-> New project, version 0.2.0. Not on npm yet. Not affiliated with the original toastr project.
+> New project, version 0.2.0. Not affiliated with the original toastr project.
 
 ## Why
 
@@ -14,11 +14,13 @@ Starting a new app? A newer toast library may suit you better. This one is for a
 
 ## Use
 
-Copy `toastr.js` and `toastr.css` into your project, or install from GitHub:
+Install from npm:
 
 ```
-npm install github:hardikjindal/toastr-vanilla#v0.2.0
+npm install toastr-vanilla
 ```
+
+Or copy `toastr.js` and `toastr.css` into your project, or install from GitHub with `npm install github:hardikjindal/toastr-vanilla#v0.2.0`.
 
 ```html
 <link rel="stylesheet" href="toastr.css">

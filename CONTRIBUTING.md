@@ -30,6 +30,7 @@ For maintainers. Release after any change that users can see, so the README matc
 1. Run `npm version <version> --no-git-tag-version`. Change the version in `toastr.js` and twice in `README.md`. A test checks that they match.
 2. Merge to `main` and wait for CI to pass.
 3. Create a GitHub release with the tag `v<version>` and list the changes.
+4. Run `npm publish` from that tag.
 
 ## Security
 
