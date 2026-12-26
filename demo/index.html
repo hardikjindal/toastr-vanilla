@@ -22,6 +22,7 @@
 }
 </script>
 <link rel="stylesheet" href="../toastr.css">
+<link rel="stylesheet" href="../toastr-contrast.css" id="contrast" disabled>
 <style>
   :root { color-scheme: light dark; }
   body { font: 1rem/1.5 system-ui, sans-serif; max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem 6rem; }
@@ -73,6 +74,7 @@
       <label class="check"><input type="checkbox" name="preventDuplicates"> Prevent duplicates</label>
       <label class="check"><input type="checkbox" name="newestOnTop" checked> Newest on top</label>
       <label class="check"><input type="checkbox" name="rtl"> Right to left</label>
+      <label class="check"><input type="checkbox" id="accessible"> <span>Accessible colours (<code>toastr-contrast.css</code>)</span></label>
     </div>
   </fieldset>
   <div class="buttons">
@@ -118,6 +120,10 @@
     toastr[now.type](now.message, now.title);
   });
   document.getElementById('clear').addEventListener('click', () => toastr.clear());
+  const accessible = document.getElementById('accessible');
+  const setColours = () => { document.getElementById('contrast').disabled = !accessible.checked; };
+  accessible.addEventListener('change', setColours);
+  setColours(); // browsers may restore the checkbox on reload
   showCode();
 </script>
 </body>

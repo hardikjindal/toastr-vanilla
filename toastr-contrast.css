@@ -1,0 +1,24 @@
+/* Optional: load after toastr.css. White text on these colours meets WCAG AA (4.5 or more). */
+#toast-container > div {
+  opacity: 1;
+}
+.toast-success {
+  background-color: #387038;
+}
+.toast-info {
+  background-color: #1F6F87;
+}
+.toast-warning {
+  background-color: #A35200;
+}
+.toast-message a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+.toast-close-button,
+.toast-close-button:hover,
+.toast-close-button:focus {
+  color: #FFFFFF;
+  text-shadow: none;
+  opacity: 1;
+}

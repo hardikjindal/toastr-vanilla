@@ -324,6 +324,38 @@ test('skips animation when the user prefers reduced motion', async ({ page }) =>
     await expect(toasts(page)).toHaveCount(0);
 });
 
+test('toastr-contrast.css gives text a contrast of at least 4.5', async ({ page }) => {
+    await page.addStyleTag({ path: file('toastr-contrast.css') });
+    const measure = () => page.evaluate(() => ['info', 'success', 'warning', 'error'].map(type => {
+        const luminance = color => color.match(/\d+/g).slice(0, 3).map(value => value / 255)
+            .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
+            .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
+        const toast = document.querySelector('.toast-' + type);
+        const back = luminance(getComputedStyle(toast).backgroundColor);
+        const parts = [toast, toast.querySelector('a'), toast.querySelector('button')];
+        return {
+            opaque: parts.every(part => getComputedStyle(part).opacity === '1'),
+            contrast: Math.min(...parts.map(part => (luminance(getComputedStyle(part).color) + 0.05) / (back + 0.05)))
+        };
+    }));
+    await page.evaluate(() => {
+        for (const type of ['info', 'success', 'warning', 'error']) {
+            toastr[type]('<a href="#">link</a>', 'Title', { closeButton: true, escapeHtml: false, showDuration: 0 });
+        }
+    });
+    const check = async () => {
+        for (const { opaque, contrast } of await measure()) {
+            expect(opaque).toBe(true);
+            expect(contrast).toBeGreaterThanOrEqual(4.5);
+        }
+    };
+    await check();
+    await page.locator('.toast-warning a').hover();
+    await check();
+    await page.locator('.toast-warning button').hover();
+    await check();
+});
+
 test('stays visible next to Bootstrap 5 styles', async ({ page }) => {
     await page.addStyleTag({ content: '.toast:not(.show) { display: none; }' });
     await page.evaluate(() => { toastr.info('m'); });
@@ -401,5 +433,7 @@ test('the demo shows a toast that matches the code it prints', async ({ page }) 
     await expect(page.locator('#code')).toHaveText(
         'toastr.options.positionClass = "toast-bottom-left";\ntoastr.options.closeButton = true;\n' +
         'toastr.error("Your changes are saved", "Profile");');
+    await page.getByLabel('Accessible colours').check();
+    await expect(page.locator('.toast-error')).toHaveCSS('opacity', '1');
     expect(errors).toEqual([]);
 });

@@ -13,6 +13,7 @@
   "files": [
     "toastr.js",
     "toastr.css",
+    "toastr-contrast.css",
     "toastr.d.ts"
   ],
   "author": "Hardik Jindal",
