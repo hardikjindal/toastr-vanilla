@@ -206,7 +206,7 @@
             clearTimeout(hideTimer);
             if (!(delay > 0) && !allowZero) { return; }
             hideTimer = setTimeout(function () { hide(false, true); }, delay);
-            if (progressElement && delay > 0) {
+            if (progressElement && progressElement.animate && delay > 0) {
                 progress = progressElement.animate({ width: ['100%', '0%'] }, { duration: Number(delay), fill: 'forwards' });
             }
         }
@@ -241,9 +241,10 @@
     // because browsers pause animation events in background tabs.
     function animate(element, direction, options, onDone) {
         const showing = direction === 'show';
+        const canAnimate = Boolean(element.animate); // false in jsdom, which Jest uses
         const properties = ANIMATED[options[direction + 'Method']] || ANIMATED.fadeIn;
         const easing = options[direction + 'Easing'];
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const reduced = canAnimate && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const duration = reduced ? 0 : toMilliseconds(options[direction + 'Duration']);
         const style = getComputedStyle(element);
         const natural = {};
@@ -253,7 +254,7 @@
             zero[property] = 0;
         });
 
-        const animation = element.animate(showing ? [zero, natural] : [natural, zero], {
+        const animation = canAnimate && element.animate(showing ? [zero, natural] : [natural, zero], {
             duration: duration,
             easing: CSS.supports('transition-timing-function', easing) ? easing : 'cubic-bezier(0.37, 0, 0.63, 1)',
             fill: showing ? 'none' : 'forwards'
@@ -262,7 +263,7 @@
         return {
             cancel: function () {
                 clearTimeout(timer);
-                animation.cancel();
+                if (animation) { animation.cancel(); }
             }
         };
     }
