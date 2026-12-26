@@ -253,6 +253,23 @@ test('progress bar runs for timeOut and pauses on hover', async ({ page }) => {
     expect((await bar())[0]).toBe('paused');
 });
 
+test('progress bar shrinks towards the side where the text starts', async ({ page }) => {
+    const edges = rtl => page.evaluate(value => {
+        const toast = toastr.info('m', '', { progressBar: true, timeOut: 60000, rtl: value });
+        const [animation] = toast.querySelector('.toast-progress').getAnimations();
+        animation.currentTime = 30000;
+        const outer = toast.getBoundingClientRect();
+        const inner = toast.querySelector('.toast-progress').getBoundingClientRect();
+        return { left: inner.left - outer.left, right: outer.right - inner.right, half: outer.width / 2 };
+    }, rtl);
+    const ltr = await edges(false);
+    expect(ltr.left).toBeCloseTo(0);
+    expect(ltr.right).toBeCloseTo(ltr.half);
+    const rtl = await edges(true);
+    expect(rtl.right).toBeCloseTo(0);
+    expect(rtl.left).toBeCloseTo(rtl.half);
+});
+
 for (const [show, hide, properties] of [
     ['fadeIn', 'fadeOut', ['opacity']],
     ['slideDown', 'slideUp', ['height', 'marginBottom', 'marginTop', 'paddingBottom', 'paddingTop']],

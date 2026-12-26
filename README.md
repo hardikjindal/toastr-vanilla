@@ -45,6 +45,7 @@ Swap the script and stylesheet, then check these differences:
 | `clear(toast)` when the toast has focus | Leaves all toasts alone. In toastr it cleared the others |
 | Keyboard focus | A toast closes after focus leaves it. In toastr it stayed open |
 | Hovering while a toast times out | The toast comes back. In toastr it vanished |
+| Progress bar with `rtl: true` | Shrinks towards the right edge. In toastr it always shrank towards the left |
 | Scripts inside HTML messages | `<script>` tags do not run |
 | Accessibility | Toasts have a `status` or `alert` role, the close button is labelled "Close", and animation is skipped when the user prefers reduced motion |
 
