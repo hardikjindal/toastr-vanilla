@@ -25,6 +25,34 @@
         hide: VERTICAL.concat('width', 'opacity')
     };
 
+    // jQuery Easing plugin names, as curves fitted to the plugin's formulas. Bounce and Elastic do not fit one curve.
+    const EASINGS = {
+        easeInQuad: 'cubic-bezier(0.16, 0, 0.53, 0.06)',
+        easeOutQuad: 'cubic-bezier(0.47, 0.94, 0.84, 1)',
+        easeInOutQuad: 'cubic-bezier(0.48, 0.04, 0.52, 0.96)',
+        easeInCubic: 'cubic-bezier(0.34, 0, 0.67, 0.01)',
+        easeOutCubic: 'cubic-bezier(0.33, 0.99, 0.66, 1)',
+        easeInOutCubic: 'cubic-bezier(0.66, 0, 0.34, 1)',
+        easeInQuart: 'cubic-bezier(0.51, 0, 0.74, 0)',
+        easeOutQuart: 'cubic-bezier(0.26, 1, 0.49, 1)',
+        easeInOutQuart: 'cubic-bezier(0.77, 0, 0.23, 1)',
+        easeInQuint: 'cubic-bezier(0.63, 0, 0.79, 0)',
+        easeOutQuint: 'cubic-bezier(0.21, 1, 0.37, 1)',
+        easeInOutQuint: 'cubic-bezier(0.84, 0, 0.16, 1)',
+        easeInSine: 'cubic-bezier(0.26, 0.01, 0.49, 0.18)',
+        easeOutSine: 'cubic-bezier(0.51, 0.82, 0.74, 0.99)',
+        easeInOutSine: 'cubic-bezier(0.36, 0, 0.64, 1)',
+        easeInExpo: 'cubic-bezier(0.68, 0, 0.85, 0)',
+        easeOutExpo: 'cubic-bezier(0.15, 1, 0.32, 1)',
+        easeInOutExpo: 'cubic-bezier(0.89, 0, 0.11, 1)',
+        easeInCirc: 'cubic-bezier(0.54, 0, 1, 0.44)',
+        easeOutCirc: 'cubic-bezier(0, 0.56, 0.46, 1)',
+        easeInOutCirc: 'cubic-bezier(0.93, 0.2, 0.07, 0.8)',
+        easeInBack: 'cubic-bezier(0.34, -0.01, 0.67, -0.55)',
+        easeOutBack: 'cubic-bezier(0.33, 1.55, 0.66, 1.01)',
+        easeInOutBack: 'cubic-bezier(0.74, -0.52, 0.26, 1.52)'
+    };
+
     const hiders = new WeakMap(); // toast element -> function that hides it for clear()
     let container = null;
     let listener;
@@ -253,7 +281,7 @@
         const showing = direction === 'show';
         const canAnimate = Boolean(element.animate); // false in jsdom, which Jest uses
         const properties = ANIMATED[options[direction + 'Method']] || ANIMATED.fadeIn;
-        const easing = options[direction + 'Easing'];
+        const easing = EASINGS[options[direction + 'Easing']] || options[direction + 'Easing'];
         const reduced = canAnimate && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const duration = reduced ? 0 : toMilliseconds(options[direction + 'Duration']);
         const style = getComputedStyle(element);

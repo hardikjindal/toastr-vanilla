@@ -46,7 +46,7 @@ declare namespace toastr {
         debug?: boolean;
         showMethod?: Method;
         showDuration?: Duration;
-        /** `swing`, `linear` or any CSS easing. */
+        /** `swing`, `linear`, any CSS easing or a jQuery Easing name, except Bounce and Elastic. */
         showEasing?: string;
         hideMethod?: Method;
         hideDuration?: Duration;
