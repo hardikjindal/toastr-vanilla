@@ -381,6 +381,26 @@ for (const [show, hide, properties] of [
     });
 }
 
+test('jQuery Easing names become CSS curves, and names without one use swing', async ({ page }) => {
+    const swing = 'cubic-bezier(0.37, 0, 0.63, 1)';
+    const names = ['Quad', 'Cubic', 'Quart', 'Quint', 'Sine', 'Expo', 'Circ', 'Back']
+        .flatMap(curve => ['easeIn' + curve, 'easeOut' + curve, 'easeInOut' + curve]);
+    const used = await page.evaluate(names => names.map(showEasing => toastr
+        .info('m', '', { showDuration: 60000, showEasing }).getAnimations()[0].effect.getTiming().easing),
+    [...names, 'easeOutBounce', 'easeInElastic', 'unknown', 'constructor']);
+    expect(used.splice(names.length)).toEqual([swing, swing, swing, swing]);
+    expect(used).not.toContain(swing);
+    expect(new Set(used).size).toBe(names.length);
+    expect(used[names.indexOf('easeOutBack')]).toBe('cubic-bezier(0.33, 1.55, 0.66, 1.01)');
+
+    const closing = await page.evaluate(() => {
+        const toast = toastr.info('m', '', { showDuration: 0, closeDuration: 60000, closeEasing: 'easeInQuad' });
+        toast.click();
+        return toast.getAnimations().map(animation => animation.effect.getTiming().easing);
+    });
+    expect(closing).toContain('cubic-bezier(0.16, 0, 0.53, 0.06)');
+});
+
 test('skips animation when the user prefers reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.evaluate(() => { toastr.info('m', '', { showDuration: 60000, hideDuration: 60000, timeOut: 200 }); });

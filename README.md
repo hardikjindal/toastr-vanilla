@@ -1,6 +1,6 @@
 # toastr-vanilla
 
-**toastr-vanilla is a replacement for [toastr.js](https://github.com/CodeSeven/toastr) that does not need jQuery.** It shows the same toast notifications with the same methods, options and CSS classes, in 4 kB of plain JavaScript (gzipped) with no dependencies.
+**toastr-vanilla is a replacement for [toastr.js](https://github.com/CodeSeven/toastr) that does not need jQuery.** It shows the same toast notifications with the same methods, options and CSS classes, in 5 kB of plain JavaScript (gzipped) with no dependencies.
 
 **[Try the demo](https://hardikjindal.github.io/toastr-vanilla/demo/)**
 
@@ -43,7 +43,7 @@ Swap the script and stylesheet, then check these differences:
 |---|---|
 | **HTML in messages** | Escaped by default. If you pass HTML you wrote yourself, set `escapeHtml: false`. Never do that with text from users |
 | Return value | `toastr.info()` and `getContainer()` return a DOM element, not a jQuery object. `getContainer()` returns `null` when there is none. If you still have jQuery, wrap it: `$(toastr.info('Hi'))` |
-| Easing | `swing`, `linear` or any CSS easing. jQuery Easing plugin names fall back to `swing` |
+| Easing | `swing`, `linear` or any CSS easing. The jQuery Easing plugin's Quad, Cubic, Quart, Quint, Sine, Expo, Circ and Back names, such as `easeOutBack`, play as close CSS curves. Its Bounce and Elastic names fall back to `swing` |
 | Show and hide methods | `fadeIn`, `fadeOut`, `slideDown`, `slideUp`, `show`, `hide`. Any other name fades |
 | `remove(toast)` | Removes a visible toast. In toastr it had no effect |
 | `remove()` before a toast closes | `onHidden` and the `hidden` event do not run. In toastr they still ran |
