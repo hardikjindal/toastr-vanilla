@@ -69,7 +69,7 @@
         success: (message, title, options) => notify('success', message, title, options),
         warning: (message, title, options) => notify('warning', message, title, options),
         options: {},
-        version: '0.2.1'
+        version: '0.2.2'
     };
 
     return toastr;
